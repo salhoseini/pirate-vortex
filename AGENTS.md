@@ -8,4 +8,4 @@
 - Build: `"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Unity.exe" -batchmode -quit -projectPath Pirate-Vortex -logFile Pirate-Vortex/Logs/build.log`
 - Test: none
 - Other: 
-    - Editor: `"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Unity.exe" -projectPath Pirate-Vortex`
+    - Editor method: `"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Unity.exe" -batchmode -quit -projectPath Pirate-Vortex -executeMethod *`
