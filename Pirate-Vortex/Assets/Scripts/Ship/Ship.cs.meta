@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: c245e1ea624d09d4d916fba489cec571
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - lightPlaceholderMaterial: {fileID: 2100000, guid: bc78f0452f6acb64eb4c4bf980321ebf, type: 2}
+  - darkPlaceholderMaterial: {fileID: 2100000, guid: ee832ca15af78694b8be00601a0e7ea4, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
