@@ -11,6 +11,9 @@ classDiagram
     Ship ..> ShipDeckTile : creates, shows and hides
     ShipDeckLayout ..> ShipDeckSettings : reads
     ShipDeckTile --> ShipDeckId
+    ShipDeckBuilderWindow ..> ShipDeckBuilder : creates and rebuilds with
+    ShipDeckBuilderWindow --> ShipDeckSettings : edits
+    ShipDeckBuilder ..> Ship : generates decks
 ```
 
 - `Ship`: component on the ship's root. `TryGenerateDecks` validates the settings and replaces the decks. `ShowPlaceholders` shows or hides the placeholder tiles.
@@ -18,6 +21,11 @@ classDiagram
 - `ShipDeckLayout`: calculates the positions of decks and tiles.
 - `ShipDeckTile`: component on each tile, with its deck and grid position.
 - `ShipDeckId`: main, front top or back top deck.
+
+Editor only, in `Editor/`:
+
+- `ShipDeckBuilderWindow`: the tool, opened with **Tools > Pirate Vortex > Ship Deck Builder**.
+- `ShipDeckBuilder`: creates and rebuilds ships with undo. A prefab asset is opened in Prefab Mode first. Rebuilding a prefab instance replaces its whole `Deck` part as an override, so that instance keeps its own decks when the prefab is rebuilt.
 
 ## Hierarchy
 
