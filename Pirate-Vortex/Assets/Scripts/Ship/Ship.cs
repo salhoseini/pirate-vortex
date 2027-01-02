@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace PirateVortex
@@ -59,7 +60,13 @@ namespace PirateVortex
         /// <summary>
         /// Replaces the decks with new ones. Invalid settings return false with a message and change nothing.
         /// </summary>
-        public bool TryGenerateDecks(ShipDeckSettings settings, out string error)
+        /// <param name="onCreated">Called for each new part, once it is in the ship. Editor tools use it to record undo.</param>
+        /// <param name="destroy">Destroys an old part immediately. Editor tools use it to record undo.</param>
+        public bool TryGenerateDecks(
+            ShipDeckSettings settings,
+            out string error,
+            Action<GameObject> onCreated = null,
+            Action<GameObject> destroy = null)
         {
             if (!settings.IsValid(out error))
             {
@@ -69,28 +76,32 @@ namespace PirateVortex
             if (deckRoot == null)
             {
                 deckRoot = CreateChild("Deck", transform, Vector3.zero).transform;
+                onCreated?.Invoke(deckRoot.gameObject);
             }
 
             if (visualsRoot == null)
             {
                 visualsRoot = CreateChild("Visuals", transform, Vector3.zero).transform;
+                onCreated?.Invoke(visualsRoot.gameObject);
             }
 
+            destroy ??= DestroyGenerated;
             for (int i = deckRoot.childCount - 1; i >= 0; i--)
             {
-                DestroyGenerated(deckRoot.GetChild(i).gameObject);
+                destroy(deckRoot.GetChild(i).gameObject);
             }
 
             foreach (ShipDeckId deck in DeckIds)
             {
-                CreateDeck(settings, deck);
+                GameObject deckObject = CreateDeck(settings, deck);
+                onCreated?.Invoke(deckObject);
             }
 
             deckSettings = settings;
             return true;
         }
 
-        private void CreateDeck(ShipDeckSettings settings, ShipDeckId deck)
+        private GameObject CreateDeck(ShipDeckSettings settings, ShipDeckId deck)
         {
             Vector2Int size = settings.GetSize(deck);
             GameObject deckObject = CreateChild($"{deck}Deck", deckRoot, ShipDeckLayout.GetDeckCenter(settings, deck));
@@ -110,6 +121,8 @@ namespace PirateVortex
                     tile.AddComponent<ShipDeckTile>().Initialize(deck, gridPosition, placeholder);
                 }
             }
+
+            return deckObject;
         }
 
         private Renderer CreatePlaceholder(Transform tile, bool isLight)
