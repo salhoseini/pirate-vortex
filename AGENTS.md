@@ -5,7 +5,6 @@
 
 ## Build and test
 
-- Build: `"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Unity.exe" -batchmode -quit -projectPath Pirate-Vortex -logFile Pirate-Vortex/Logs/build.log`
+- Build: `"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe" -batchmode -quit -projectPath Pirate-Vortex -logFile Pirate-Vortex/Logs/build.log`
 - Test: none
-- Other: 
-    - Editor method: `"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Unity.exe" -batchmode -quit -projectPath Pirate-Vortex -executeMethod *`
+- Other: `"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.exe" -batchmode -quit -projectPath Pirate-Vortex -executeMethod *`
