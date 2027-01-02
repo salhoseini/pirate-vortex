@@ -27,6 +27,8 @@ Editor only, in `Editor/`:
 - `ShipDeckBuilderWindow`: the tool, opened with **Tools > Pirate Vortex > Ship Deck Builder**.
 - `ShipDeckBuilder`: creates and rebuilds ships with undo. A prefab asset is opened in Prefab Mode first. Rebuilding a prefab instance replaces its whole `Deck` part as an override, so that instance keeps its own decks when the prefab is rebuilt.
 
+The ship template is `Pirate-Vortex/Assets/Prefabs/Ship/Ship.prefab`, made by the builder with a 3 * 5 main deck, a 2 * 1 front top deck and a 1 * 1 back top deck.
+
 ## Hierarchy
 
 ```
