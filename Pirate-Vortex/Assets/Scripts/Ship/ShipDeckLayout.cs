@@ -6,6 +6,9 @@ namespace PirateVortex
     /// <summary>Where decks and tiles go. The ship's origin is the center of the main deck's surface.</summary>
     public static class ShipDeckLayout
     {
+        /// <summary>How far a deck's collider and placeholder tiles reach below its surface, in units.</summary>
+        public const float DeckThickness = 0.2f;
+
         /// <summary>Center of a deck's surface, relative to the ship.</summary>
         public static Vector3 GetDeckCenter(ShipDeckSettings settings, ShipDeckId deck)
         {
